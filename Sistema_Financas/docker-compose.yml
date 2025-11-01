@@ -1,0 +1,22 @@
+# version: '3.8'
+
+services:
+  # Serviço do Banco de Dados PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: financas-postgres-db
+    ports:
+      # Expõe a porta 5433 do container para a porta 5432 da sua máquina
+      - "5433:5432"
+    environment:
+      # Variáveis de ambiente usadas pelo container do Postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=supersecret
+      - POSTGRES_DB=finance_db
+    volumes:
+      # Garante que os dados do banco persistam mesmo se o container parar
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  # Define o "volume" (área de armazenamento) nomeado
+  pgdata:

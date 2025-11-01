@@ -1,0 +1,9 @@
+Sistema_Financas/.venv
+Sistema_Financas/.env
+teste.py
+.qodo
+Financas_frontend/node_modules
+run.bat
+setup.bat
+stop.bat
+.gitignore
